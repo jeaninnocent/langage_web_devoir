@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulation Score Match</title>
+</head>
+<body>
+    <style>
+                /* --- Styles généraux --- */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #004D98, #A50044);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        h1 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        /* --- Zone des noms --- */
+        #name {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            width: 70%;
+            margin-bottom: 20px;
+        }
+
+        #name div {
+            font-size: 2em;
+            font-weight: bold;
+            text-align: center;
+            width: 40%;
+            text-shadow: 0 0 10px rgba(255,255,255,0.7);
+        }
+
+        /* --- Logos --- */
+        .logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 0 15px rgba(255,255,255,0.4);
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- Scores --- */
+        #scores {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            width: 50%;
+            font-size: 4em;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        #scores p {
+            margin: 0;
+            padding: 10px 25px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        #scores p:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 25px rgba(255,255,255,0.5);
+        }
+
+        /* --- Résultat --- */
+        #resultat {
+            font-size: 1.8em;
+            margin: 15px;
+            font-weight: 600;
+            text-shadow: 0 0 15px rgba(255,255,255,0.6);
+        }
+
+        /* --- Boutons --- */
+        #boutons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        button {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            color: white;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+            backdrop-filter: blur(6px);
+        }
+
+        button:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: translateY(-3px);
+        }
+
+        #reset {
+            background: #ff4757;
+        }
+
+        #reset:hover {
+            background: #ff6b81;
+        }
+        .zert{
+            font-size: 8em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            border: 1px solid rgb(199, 75, 75);
+            margin-top: -155px;
+        }
+
+    </style>
+
+    <h1>Simulation Score Match</h1>
+
+    <div id="name">
+        <div>
+            <img class="logo" src="https://tse3.mm.bing.net/th/id/OIP.0-ESEKNDgS-r5nHJDzeQugHaEK?rs=1&pid=ImgDetMain&o=7&rm=3"><br>
+            <span id="equipe1">TWIN2</span>
+        </div>
+        <div>
+            <img class="logo" src="https://upload.wikimedia.org/wikipedia/fr/thumb/c/c7/Logo_Real_Madrid.svg/1200px-Logo_Real_Madrid.svg.png" alt="Logo Real Madrid"><br>
+            <span id="equipe2">CSIA</span>
+        </div>
+    </div>
+    <P class="zert">VS</P>
+
+    <div id="scores">
+        <p id="scoreBarça">5</p>
+        <p id="scoreReal">0</p>
+    </div>
+
+    <div id="resultat"></div>
+
+    <div id="boutons">
+        <button onclick="vainqueur(equipe1, equipe2)">Résultat</button>
+        <button id="ajout1" onclick="incrementation('scoreBarça')">+1 Barça</button>
+        <button id="ajout2" onclick="incrementation('scoreReal')">+1 Real</button>
+        <button id="reset" onclick="reset()">Remettre à zéro</button>
+    </div>
+
+    <script>
+        var equipe1 = document.getElementById("equipe1");
+        var equipe2 = document.getElementById("equipe2");
+        var resultat1 = document.getElementById("scoreBarça");
+        var resultat2 = document.getElementById("scoreReal");
+
+        function vainqueur(equipe1, equipe2) {
+            let score1 = parseInt(resultat1.innerText);
+            let score2 = parseInt(resultat2.innerText);
+            let resultat = document.getElementById("resultat");
+
+            if (score1 > score2) {
+                resultat.innerText = "Victoire du Barça ! 🔵🔴";
+            } else if (score1 < score2) {
+                resultat.innerText = "Victoire du Real Madrid ! ⚪👑";
+            } else {
+                resultat.innerText = "Match nul 🤝";
+            }
+        }
+
+        function incrementation(id) {
+            let el = document.getElementById(id);
+            let score = parseInt(el.innerText);
+            el.innerText = score + 1;
+        }
+
+        function reset() {
+            resultat1.innerText = "0";
+            resultat2.innerText = "0";
+            document.getElementById("resultat").innerText = "";
+        }
+    </script>
+
+</body>
+</html>
